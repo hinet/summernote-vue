@@ -9,3 +9,4 @@ MAINTAIN.md
 grunts/
 test/
 coverage/
+**/*.map

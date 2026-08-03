@@ -1,7 +1,7 @@
 {
   "name": "summernote-vue3",
   "description": "Summernote WYSIWYG editor for Vue 3 + TypeScript",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "type": "module",
   "main": "./dist/summernote-vue3.umd.cjs",
@@ -61,6 +61,18 @@
   ],
   "engines": {
     "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hinet/summernote-vue.git"
+  },
+  "homepage": "https://github.com/hinet/summernote-vue#readme",
+  "bugs": {
+    "url": "https://github.com/hinet/summernote-vue/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "allowScripts": {
     "esbuild@0.21.5": true
