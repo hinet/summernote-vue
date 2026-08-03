@@ -19,11 +19,12 @@ $sni-font-path: "./font" !default;
   align-items: center;
   justify-content: center;
   vertical-align: middle;
-  width: 18px;
-  height: 18px;
+  width: 1em;
+  height: 1em;
   flex-shrink: 0;
   line-height: 0;
   color: inherit;
+  font-size: inherit;
 
   svg {
     display: block;

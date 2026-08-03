@@ -1,6 +1,6 @@
 /** Load toolbar icons from `src/font/icons/*.svg`. */
 
-const iconModules = import.meta.glob('../font/icons/*.svg', {
+const iconModules = import.meta.glob('../../font/icons/*.svg', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -32,9 +32,9 @@ export function processIconSvg(raw: string): string {
 export const iconSvg: Record<string, string> = {};
 
 for (const [path, raw] of Object.entries(iconModules)) {
-  const file = path.split('/').pop() || '';
+  const file = path.replace(/\\/g, '/').split('/').pop() || '';
   const base = file.replace(/\.svg$/i, '');
-  const processed = processIconSvg(raw);
+  const processed = processIconSvg(typeof raw === 'string' ? raw : String(raw));
   iconSvg[base] = processed;
   iconSvg[kebabToCamel(base)] = processed;
 }
