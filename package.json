@@ -1,7 +1,7 @@
 {
   "name": "summernote-vue3",
   "description": "Summernote WYSIWYG editor for Vue 3 + TypeScript",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "license": "MIT",
   "type": "module",
   "main": "./dist/summernote-vue3.umd.cjs",
