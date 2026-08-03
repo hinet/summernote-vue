@@ -76,6 +76,9 @@ export default class Codeview {
   }
 
   activate() {
+    if (this.context.invoke('markdown.isActivated')) {
+      this.context.invoke('markdown.deactivate');
+    }
     this.codable = this.context.layoutInfo.codable || this.codable;
     if (!this.codable) return;
     const html = dom.html(this.editable, this.options.prettifyHtml);

@@ -84,6 +84,7 @@ export const zhCN: LangInfo = deepMerge(enUS as unknown as Record<string, unknow
     help: '帮助',
     fullscreen: '全屏',
     codeview: '代码视图',
+    markdown: 'Markdown',
   },
   paragraph: {
     paragraph: '段落',

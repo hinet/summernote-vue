@@ -16,6 +16,7 @@ const options = computed(() => optionsRef.value);
 const lang = computed(() => options.value.langInfo);
 const icons = computed(() => options.value.icons);
 const currentStyle = computed(() => ui.currentStyle as Record<string, unknown>);
+const altView = computed(() => ui.codeview || ui.markdown);
 
 const recentForeColor = ref(options.value.colorButton.foreColor);
 const recentBackColor = ref(options.value.colorButton.backColor);
@@ -114,6 +115,13 @@ function runSimple(name: string) {
   if (name === 'codeview') {
     ctx.invoke('codeview.toggle');
     ui.codeview = !!ctx.invoke('codeview.isActivated');
+    ui.markdown = !!ctx.invoke('markdown.isActivated');
+    return;
+  }
+  if (name === 'markdown') {
+    ctx.invoke('markdown.toggle');
+    ui.markdown = !!ctx.invoke('markdown.isActivated');
+    ui.codeview = !!ctx.invoke('codeview.isActivated');
     return;
   }
   const map: Record<string, string> = {
@@ -148,6 +156,7 @@ function tooltipFor(name: string) {
     table: { label: lang.value.table.table },
     fullscreen: { label: lang.value.options.fullscreen },
     codeview: { label: lang.value.options.codeview },
+    markdown: { label: lang.value.options.markdown },
     help: { label: lang.value.options.help },
     undo: { label: lang.value.history.undo, shortcut: 'undo' },
     redo: { label: lang.value.history.redo, shortcut: 'redo' },
@@ -173,6 +182,7 @@ function iconFor(name: string) {
     table: 'table',
     fullscreen: 'arrowsAlt',
     codeview: 'code',
+    markdown: 'markdown',
     help: 'question',
     undo: 'undo',
     redo: 'redo',
@@ -217,7 +227,7 @@ function onTablePick(dim: string, close?: () => void) {
       <template v-for="btn in group[1]" :key="btn">
         <Dropdown v-if="btn === 'style'" class="note-style" menu-class="dropdown-style">
           <template #trigger="{ toggle }">
-            <NoteButton :tooltip="lang.style.style" @click="toggle">
+            <NoteButton :tooltip="lang.style.style" :disabled="altView" @click="toggle">
               <NoteIcon :name="iconFor('style')" :icons="icons" />
               <NoteIcon name="caret" :icons="icons" />
             </NoteButton>
@@ -238,7 +248,7 @@ function onTablePick(dim: string, close?: () => void) {
 
         <Dropdown v-else-if="btn === 'fontname'" menu-class="dropdown-fontname">
           <template #trigger="{ toggle }">
-            <NoteButton :tooltip="lang.font.name" @click="toggle">
+            <NoteButton :tooltip="lang.font.name" :disabled="altView" @click="toggle">
               <span class="note-current-fontname">{{ currentStyle['font-family'] || 'Font' }}</span>
               <NoteIcon name="caret" :icons="icons" />
             </NoteButton>
@@ -259,7 +269,7 @@ function onTablePick(dim: string, close?: () => void) {
 
         <Dropdown v-else-if="btn === 'fontsize'" menu-class="dropdown-fontsize">
           <template #trigger="{ toggle }">
-            <NoteButton :tooltip="lang.font.size" @click="toggle">
+            <NoteButton :tooltip="lang.font.size" :disabled="altView" @click="toggle">
               <span class="note-current-fontsize">{{ currentStyle['font-size'] || '12' }}</span>
               <NoteIcon name="caret" :icons="icons" />
             </NoteButton>
@@ -282,6 +292,7 @@ function onTablePick(dim: string, close?: () => void) {
               <NoteButton
                 class="note-current-color-button"
                 :tooltip="lang.color.recent"
+                :disabled="altView"
                 @click="applyRecentColor"
               >
                 <NoteIcon
@@ -291,7 +302,7 @@ function onTablePick(dim: string, close?: () => void) {
                   :style="recentColorStyle"
                 />
               </NoteButton>
-              <NoteButton class="dropdown-toggle" :tooltip="lang.color.more" @click="toggle">
+              <NoteButton class="dropdown-toggle" :tooltip="lang.color.more" :disabled="altView" @click="toggle">
                 <NoteIcon name="caret" :icons="icons" />
               </NoteButton>
             </template>
@@ -320,6 +331,7 @@ function onTablePick(dim: string, close?: () => void) {
               <NoteButton
                 class="dropdown-toggle"
                 :tooltip="lang.paragraph.paragraph"
+                :disabled="altView"
                 @click="toggle"
               >
                 <NoteIcon name="alignLeft" :icons="icons" />
@@ -390,7 +402,7 @@ function onTablePick(dim: string, close?: () => void) {
 
           <Dropdown v-else-if="btn === 'table'" menu-class="note-table">
             <template #trigger="{ toggle }">
-              <NoteButton :tooltip="lang.table.table" @click="toggle">
+              <NoteButton :tooltip="lang.table.table" :disabled="altView" @click="toggle">
                 <NoteIcon name="table" :icons="icons" />
                 <NoteIcon name="caret" :icons="icons" />
               </NoteButton>
@@ -409,17 +421,28 @@ function onTablePick(dim: string, close?: () => void) {
             :class="{
               'btn-fullscreen': btn === 'fullscreen',
               'btn-codeview': btn === 'codeview',
-              'note-codeview-keep': btn === 'fullscreen' || btn === 'codeview' || btn === 'help',
+              'btn-markdown': btn === 'markdown',
+              'note-codeview-keep':
+                btn === 'fullscreen' || btn === 'codeview' || btn === 'markdown' || btn === 'help',
             }"
             :tooltip="tooltipFor(btn)"
+            :disabled="
+              altView &&
+              btn !== 'fullscreen' &&
+              btn !== 'codeview' &&
+              btn !== 'markdown' &&
+              btn !== 'help'
+            "
             :active="
               btn === 'fullscreen'
                 ? ui.fullscreen
                 : btn === 'codeview'
                   ? ui.codeview
-                  : ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript'].includes(btn)
-                    ? isActive(btn)
-                    : false
+                  : btn === 'markdown'
+                    ? ui.markdown
+                    : ['bold', 'italic', 'underline', 'strikethrough', 'superscript', 'subscript'].includes(btn)
+                      ? isActive(btn)
+                      : false
             "
             @click="runSimple(btn)"
           >

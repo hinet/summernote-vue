@@ -16,34 +16,56 @@ const webfontConfig = {
   normalize: true,
 };
 
+const copyTargets = [
+  'src/styles/summernote/font',
+  'src/font',
+  'demo/public/font',
+];
+
 // eslint-disable-next-line
 console.log('Building fonts...');
 
-webfont(webfontConfig).then(result => {
-  Object.keys(result).map(type => {
-    if (
-      type === 'config' ||
-      type === 'usedBuildInTemplate' ||
-      type === 'glyphsData'
-    ) {
-      return;
-    }
+webfont(webfontConfig)
+  .then((result) => {
+    Object.keys(result).forEach((type) => {
+      if (type === 'config' || type === 'usedBuildInTemplate' || type === 'glyphsData') {
+        return;
+      }
 
-    const content = result[type];
-    let file = null;
+      const content = result[type];
+      let file = null;
 
-    if (type !== 'template') {
-      file = path.resolve(path.join(webfontConfig['dest'], webfontConfig['fontName'] + '.' + type));
-    } else {
-      file = path.resolve(webfontConfig['destTemplate']);
-    }
+      if (type !== 'template') {
+        file = path.resolve(path.join(webfontConfig.dest, `${webfontConfig.fontName}.${type}`));
+      } else {
+        file = path.resolve(webfontConfig.destTemplate);
+      }
+      // eslint-disable-next-line
+      console.log('Writing ', file);
+      fs.writeFileSync(file, content);
+    });
+
+    const fontDir = path.resolve(webfontConfig.dest);
+    const fontFiles = fs
+      .readdirSync(fontDir)
+      .filter((name) => name.startsWith(`${webfontConfig.fontName}.`) && !name.endsWith('.hash'));
+
+    copyTargets.forEach((dir) => {
+      const destDir = path.resolve(dir);
+      fs.mkdirSync(destDir, { recursive: true });
+      fontFiles.forEach((name) => {
+        // src/font only needs woff/woff2 for ensureFont import
+        if (dir === 'src/font' && !/\.woff2?$/.test(name)) return;
+        const from = path.join(fontDir, name);
+        const to = path.join(destDir, name);
+        fs.copyFileSync(from, to);
+        // eslint-disable-next-line
+        console.log('Copied ', to);
+      });
+    });
+  })
+  .catch((error) => {
     // eslint-disable-next-line
-    console.log('Writing ', file);
-
-    fs.writeFileSync(file, content);
+    console.log(error);
+    throw error;
   });
-}).catch(error => {
-  // eslint-disable-next-line
-  console.log(error);
-  throw error;
-});

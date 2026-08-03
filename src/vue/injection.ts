@@ -22,6 +22,7 @@ export interface PopoverState {
 
 export interface EditorUiState {
   codeview: boolean;
+  markdown: boolean;
   fullscreen: boolean;
   currentStyle: Record<string, unknown>;
   dialogs: DialogState;

@@ -25,6 +25,7 @@ import VideoDialog from './dialogs/VideoDialog.vue';
 import HelpDialog from './dialogs/HelpDialog.vue';
 import EditorPopovers from './popovers/EditorPopovers.vue';
 import ImageHandle from './components/ImageHandle.vue';
+import MarkdownPane from './components/MarkdownPane.vue';
 
 const props = withDefaults(
   defineProps<{
@@ -58,6 +59,7 @@ const emit = defineEmits<{
   imageUploadError: [error: unknown];
   imageLinkInsert: [url: string];
   changeCodeview: [code: string];
+  changeMarkdown: [markdown: string];
   dialogShown: [];
   disable: [disabled: boolean];
   destroy: [];
@@ -107,6 +109,7 @@ watch(mergedOptions, (v) => {
 
 const ui = reactive<EditorUiState>({
   codeview: false,
+  markdown: false,
   fullscreen: false,
   currentStyle: {},
   dialogs: { link: false, image: false, video: false, help: false },
@@ -200,6 +203,7 @@ function emitBridge(event: string, ...args: unknown[]) {
     'paste',
     'scroll',
     'changeCodeview',
+    'changeMarkdown',
     'dialogShown',
     'disable',
     'destroy',
@@ -211,6 +215,12 @@ function emitBridge(event: string, ...args: unknown[]) {
 
   if (event.includes('codeview')) {
     ui.codeview = !!context?.invoke('codeview.isActivated');
+    if (ui.codeview) ui.markdown = false;
+  }
+
+  if (event.includes('markdown')) {
+    ui.markdown = !!context?.invoke('markdown.isActivated');
+    if (ui.markdown) ui.codeview = false;
   }
 
   if (event === 'fullscreen.toggle') {
@@ -285,10 +295,14 @@ function onCodeableInput(e: Event) {
   emit('changeCodeview', value);
 }
 
+function onChangeMarkdown(md: string) {
+  emit('changeMarkdown', md);
+}
+
 watch(
   () => props.modelValue,
   (val) => {
-    if (!context || !editableEl.value || ui.codeview) return;
+    if (!context || !editableEl.value || ui.codeview || ui.markdown) return;
     const current = context.code() as string;
     if (val !== current) {
       syncingFromProp = true;
@@ -369,6 +383,7 @@ defineExpose({
         {
           fullscreen: ui.fullscreen,
           codeview: ui.codeview,
+          markdown: ui.markdown,
           dragover: dropzoneVisible,
         },
       ]"
@@ -404,8 +419,14 @@ defineExpose({
           :style="editableStyle"
           @input="onCodeableInput"
         />
+        <MarkdownPane
+          v-if="ready"
+          v-show="ui.markdown"
+          :style="editableStyle"
+          @change-markdown="onChangeMarkdown"
+        />
         <div
-          v-show="!ui.codeview"
+          v-show="!ui.codeview && !ui.markdown"
           ref="editableEl"
           class="note-editable"
           contenteditable="true"

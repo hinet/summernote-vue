@@ -12,6 +12,7 @@ import AutoSync from './core/modules/AutoSync';
 import AutoReplace from './core/modules/AutoReplace';
 import Placeholder from './core/modules/Placeholder';
 import HintPopover from './core/modules/HintPopover';
+import Markdown from './core/modules/Markdown';
 
 export const defaultIcons: Record<string, string> = {
   align: 'note-icon-align',
@@ -32,8 +33,9 @@ export const defaultIcons: Record<string, string> = {
   caret: 'note-icon-caret',
   circle: 'note-icon-circle',
   close: 'note-icon-close',
-  code: 'note-icon-code',
-  eraser: 'note-icon-eraser',
+    code: 'note-icon-code',
+    markdown: 'note-icon-markdown',
+    eraser: 'note-icon-eraser',
   floatLeft: 'note-icon-float-left',
   floatRight: 'note-icon-float-right',
   font: 'note-icon-font',
@@ -71,6 +73,7 @@ export const defaultOptions: SummernoteOptions = {
     clipboard: Clipboard,
     dropzone: Dropzone,
     codeview: Codeview,
+    markdown: Markdown,
     statusbar: Statusbar,
     fullscreen: Fullscreen,
     handle: Handle,
@@ -94,7 +97,7 @@ export const defaultOptions: SummernoteOptions = {
     ['para', ['ul', 'ol', 'paragraph']],
     ['table', ['table']],
     ['insert', ['link', 'picture', 'video']],
-    ['view', ['fullscreen', 'codeview', 'help']],
+    ['view', ['fullscreen', 'codeview', 'markdown', 'help']],
   ],
   popatmouse: true,
   popover: {
@@ -114,7 +117,7 @@ export const defaultOptions: SummernoteOptions = {
       ['para', ['ul', 'paragraph']],
       ['table', ['table']],
       ['insert', ['link', 'picture']],
-      ['view', ['fullscreen', 'codeview']],
+      ['view', ['fullscreen', 'codeview', 'markdown']],
     ],
   },
   linkAddNoReferrer: false,
@@ -300,4 +303,5 @@ export const defaultOptions: SummernoteOptions = {
     },
   },
   icons: defaultIcons,
+  markdown: {},
 };

@@ -20,7 +20,7 @@ export default class Handle {
       'summernote.disable summernote.blur': () => {
         this.hide();
       },
-      'summernote.codeview.toggled': () => {
+      'summernote.codeview.toggled summernote.markdown.toggled': () => {
         this.update();
       },
     };

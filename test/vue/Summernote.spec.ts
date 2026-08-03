@@ -34,4 +34,36 @@ describe('Summernote.vue', () => {
 
     wrapper.unmount();
   });
+
+  it('toggles markdown split mode mutually exclusive with codeview', async () => {
+    const wrapper = mount(Summernote, {
+      props: {
+        modelValue: '<p>Hello <strong>MD</strong></p>',
+        options: { height: 120 },
+      },
+      attachTo: document.body,
+    });
+
+    await flushPromises();
+    await nextTick();
+    await nextTick();
+
+    const exposed = wrapper.vm as unknown as {
+      invoke: (ns: string, ...args: unknown[]) => unknown;
+    };
+
+    exposed.invoke('markdown.toggle');
+    await nextTick();
+    expect(wrapper.find('.note-editor').classes()).toContain('markdown');
+    expect(wrapper.find('.note-markdown-pane').isVisible()).toBe(true);
+    expect(wrapper.find('.note-editable').isVisible()).toBe(false);
+
+    exposed.invoke('codeview.toggle');
+    await nextTick();
+    expect(wrapper.find('.note-editor').classes()).toContain('codeview');
+    expect(wrapper.find('.note-editor').classes()).not.toContain('markdown');
+    expect(wrapper.find('.note-codable').isVisible()).toBe(true);
+
+    wrapper.unmount();
+  });
 });

@@ -79,17 +79,24 @@ export class EditorContext {
   }
 
   code(html?: string): string | void {
-    const isActivated = !!this.invoke('codeview.isActivated');
+    const isCodeview = !!this.invoke('codeview.isActivated');
+    const isMarkdown = !!this.invoke('markdown.isActivated');
     const editable = this.layoutInfo.editable;
     const codable = this.layoutInfo.codable;
 
     if (html === undefined) {
-      this.invoke('codeview.sync');
-      return isActivated && codable ? codable.value : editable.innerHTML;
+      if (isCodeview) {
+        this.invoke('codeview.sync');
+        return codable ? codable.value : editable.innerHTML;
+      }
+      return editable.innerHTML;
     }
 
-    if (isActivated) {
+    if (isCodeview) {
       this.invoke('codeview.sync', html);
+    } else if (isMarkdown) {
+      this.invoke('markdown.syncFromHtml', html);
+      editable.innerHTML = html;
     } else {
       editable.innerHTML = html;
     }
@@ -115,6 +122,9 @@ export class EditorContext {
   disable(): void {
     if (this.invoke('codeview.isActivated')) {
       this.invoke('codeview.deactivate');
+    }
+    if (this.invoke('markdown.isActivated')) {
+      this.invoke('markdown.deactivate');
     }
     this.layoutInfo.editable.setAttribute('contenteditable', 'false');
     this.options.editing = false;

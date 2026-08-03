@@ -86,6 +86,7 @@ export const enUS: LangInfo = {
     help: 'Help',
     fullscreen: 'Full Screen',
     codeview: 'Code View',
+    markdown: 'Markdown',
   },
   paragraph: {
     paragraph: 'Paragraph',

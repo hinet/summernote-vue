@@ -35,7 +35,10 @@ export type {
   ModuleInstance,
   SummernoteCallbacks,
   ToolbarDef,
+  MarkdownOptions,
 } from './types';
+
+export { htmlToMarkdown, markdownToHtml } from './core/markdown/convert';
 
 export default Summernote;
 

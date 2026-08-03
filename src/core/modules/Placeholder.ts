@@ -16,7 +16,7 @@ export default class Placeholder {
       'summernote.init summernote.change': () => {
         this.update();
       },
-      'summernote.codeview.toggled': () => {
+      'summernote.codeview.toggled summernote.markdown.toggled': () => {
         this.update();
       },
     };
@@ -48,7 +48,10 @@ export default class Placeholder {
     if (!this.placeholder) {
       return;
     }
-    const isShow = !this.context.invoke('codeview.isActivated') && this.context.invoke('editor.isEmpty');
+    const isShow =
+      !this.context.invoke('codeview.isActivated') &&
+      !this.context.invoke('markdown.isActivated') &&
+      this.context.invoke('editor.isEmpty');
     this.placeholder.style.display = isShow ? '' : 'none';
   }
 }

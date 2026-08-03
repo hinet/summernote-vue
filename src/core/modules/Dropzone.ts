@@ -29,7 +29,7 @@ export default class Dropzone {
     const { signal } = this._abort;
 
     const show = () => {
-      if (this.context.invoke('codeview.isActivated')) {
+      if (this.context.invoke('codeview.isActivated') || this.context.invoke('markdown.isActivated')) {
         return;
       }
       if (this.editor.clientWidth > 0 && this.editor.clientHeight > 0) {

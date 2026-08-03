@@ -84,6 +84,13 @@ export interface ModuleInstance {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ModuleFactory = new (context: any) => ModuleInstance;
 
+export interface MarkdownOptions {
+  /** Options forwarded to TurndownService */
+  turndown?: Record<string, unknown>;
+  /** Options forwarded to marked.parse */
+  marked?: Record<string, unknown>;
+}
+
 export interface SummernoteOptions {
   id?: string;
   langInfo: LangInfo;
@@ -91,6 +98,8 @@ export interface SummernoteOptions {
   modules: Record<string, ModuleFactory>;
   buttons: Record<string, unknown>;
   lang: string;
+  /** Markdown mode conversion options */
+  markdown?: MarkdownOptions;
   followingToolbar: boolean;
   toolbarPosition: 'top' | 'bottom';
   otherStaticBar: string;
@@ -177,6 +186,7 @@ export type SummernoteEventMap = {
   imageUploadError: [error: unknown];
   imageLinkInsert: [url: string];
   changeCodeview: [code: string];
+  changeMarkdown: [markdown: string];
   dialogShown: [];
   disable: [disabled: boolean];
   destroy: [];
