@@ -40,7 +40,13 @@ export default defineConfig({
         globals: {
           vue: 'Vue',
         },
-        assetFileNames: 'summernote-vue3.[ext]',
+        assetFileNames: (assetInfo) => {
+          const name = assetInfo.name || '';
+          if (/\.(woff2?|ttf|eot)$/i.test(name)) {
+            return 'font/[name][extname]';
+          }
+          return 'summernote-vue3.[ext]';
+        },
       },
     },
     cssCodeSplit: false,

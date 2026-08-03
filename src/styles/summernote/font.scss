@@ -1,37 +1,32 @@
 // Variables
 
 $sni-css-prefix: note-icon !default;
-$sni-font-path: "./font" !default;
 
-// Path
+// @font-face is injected by ensureFont.ts (avoids Windows Vite /@fs/E: URL bug).
 
-// Icons are rendered as inline SVG in Vue (NoteIcon.vue).
-// Keep class hooks for compatibility.
+// Core
 
 [class^="#{$sni-css-prefix}"],
 [class*=" #{$sni-css-prefix}"] {
-  display: inline-block;
-  vertical-align: middle;
+  font-family: "summernote";
+  speak: never;
 }
 
-.note-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  vertical-align: middle;
-  width: 1em;
-  height: 1em;
-  flex-shrink: 0;
-  line-height: 0;
-  color: inherit;
+[class^="#{$sni-css-prefix}"]:before,
+[class*=" #{$sni-css-prefix}"]:before {
+  display: inline-block;
+  font-family: "summernote";
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
   font-size: inherit;
-
-  svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    fill: currentColor;
-  }
+  line-height: 1;
+  text-decoration: inherit;
+  text-rendering: auto;
+  text-transform: none;
+  vertical-align: middle;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
 }
 
 // Extras

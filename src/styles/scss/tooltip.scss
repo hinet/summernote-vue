@@ -5,15 +5,17 @@
   // Our parent element can be arbitrary since tooltips are by default inserted as a sibling of their target element.
   // So reset our font and text properties to avoid inheriting weird values.
   font-size: 13px;
+  line-height: 1.4;
 
   transition: opacity .15s;
   @include opacity(0);
 
   &.in     { @include opacity($tooltip-opacity); }
-  &.top    { margin-top:  -3px; padding: $tooltip-arrow-width 0; }
-  &.right  { margin-left:  3px; padding: 0 $tooltip-arrow-width; }
-  &.bottom { margin-top:   3px; padding: $tooltip-arrow-width 0; }
-  &.left   { margin-left: -3px; padding: 0 $tooltip-arrow-width; }
+  // Arrow height = $tooltip-arrow-width; keep 1px overlap into content to avoid a hairline gap
+  &.top    { margin-top:  -3px; padding: $tooltip-arrow-width 0 ($tooltip-arrow-width - 1); }
+  &.right  { margin-left:  3px; padding: 0 $tooltip-arrow-width 0 ($tooltip-arrow-width - 1); }
+  &.bottom { margin-top:   3px; padding: ($tooltip-arrow-width - 1) 0 $tooltip-arrow-width; }
+  &.left   { margin-left: -3px; padding: 0 ($tooltip-arrow-width - 1) 0 $tooltip-arrow-width; }
 }
 
 .note-tooltip {
@@ -40,6 +42,7 @@
     border-width: $tooltip-arrow-width $tooltip-arrow-width $tooltip-arrow-width 0;
     border-right-color: $tooltip-arrow-color;
   }
+
   &.left .note-tooltip-arrow {
     top: 50%;
     right: 0;
@@ -49,15 +52,16 @@
   }
 }
 
-
 .note-tooltip-arrow {
   position: absolute;
+  display: block;
   width: 0;
   height: 0;
   border-color: transparent;
   border-style: solid;
 }
 
+// Match Bootstrap `.tooltip-inner` (used by summernote-bs3/bs4/bs5)
 .note-tooltip-content {
   max-width: $tooltip-max-width;
   font-family: $font-family;
@@ -65,4 +69,5 @@
   color: $tooltip-color;
   text-align: center;
   background-color: $tooltip-bg;
+  border-radius: 4px;
 }

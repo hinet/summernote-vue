@@ -1,20 +1,26 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { getIconSvg } from './icons';
+import { defaultIcons } from '../../defaults';
 
+/**
+ * Mirrors original Summernote `ui.icon(className)`:
+ *   <i class="note-icon-bold"/>
+ * Glyphs come from the summernote icon font (::before + @font-face).
+ */
 const props = defineProps<{
   name: string;
   icons?: Record<string, string>;
 }>();
 
-const svgHtml = computed(() => getIconSvg(props.name, props.icons));
+const iconClass = computed(() => {
+  if (props.name.startsWith('note-icon-') || props.name.includes(' ')) {
+    return props.name;
+  }
+  const map = props.icons ?? defaultIcons;
+  return map[props.name] ?? `note-icon-${props.name}`;
+});
 </script>
 
 <template>
-  <span
-    class="note-icon"
-    aria-hidden="true"
-    focusable="false"
-    v-html="svgHtml"
-  />
+  <i :class="iconClass" aria-hidden="true" />
 </template>

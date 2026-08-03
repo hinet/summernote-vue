@@ -124,6 +124,7 @@ export const defaultOptions: SummernoteOptions = {
   width: null,
   height: null,
   linkTargetBlank: true,
+  disableLinkTarget: false,
   focus: false,
   tabDisable: false,
   tabSize: 4,

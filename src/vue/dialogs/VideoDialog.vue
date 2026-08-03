@@ -56,13 +56,21 @@ function insert() {
 
 <template>
   <Modal v-model="open" :title="lang.video.insert">
-    <div class="form-group note-form-group">
-      <label>{{ lang.video.url }} <small class="text-muted">{{ lang.video.providers }}</small></label>
-      <input v-model="url" class="note-video-url form-control note-form-control" type="text" />
+    <div class="note-form-group">
+      <label class="note-form-label">
+        {{ lang.video.url }}
+        <small class="text-muted">{{ lang.video.providers }}</small>
+      </label>
+      <input v-model="url" class="note-video-url note-input" type="text" />
     </div>
     <template #footer="{ close }">
-      <button type="button" class="btn btn-default note-btn" @click="close()">{{ lang.shortcut.close }}</button>
-      <button type="button" class="btn btn-primary note-btn note-btn-primary" :disabled="!url" @click="insert">
+      <button type="button" class="note-btn" @click="close()">{{ lang.shortcut.close }}</button>
+      <button
+        type="button"
+        class="note-btn note-btn-primary note-video-btn"
+        :disabled="!url"
+        @click="insert"
+      >
         {{ lang.video.insert }}
       </button>
     </template>

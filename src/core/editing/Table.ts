@@ -587,9 +587,12 @@ export default class Table {
       trs.push('<tr>' + tdHTML + '</tr>');
     }
     trHTML = trs.join('');
-    const table = createFromHTML('<table>' + trHTML + '</table>');
+    const table = createFromHTML('<table>' + trHTML + '</table>') as HTMLElement;
     if (options && options.tableClassName) {
-      table.classList.add(options.tableClassName);
+      // jQuery addClass accepts space-separated names; classList.add does not
+      options.tableClassName.split(/\s+/).filter(Boolean).forEach((name: string) => {
+        table.classList.add(name);
+      });
     }
 
     return table;

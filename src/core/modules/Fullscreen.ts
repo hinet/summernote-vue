@@ -8,6 +8,7 @@ export default class Fullscreen {
     this.codable = context.layoutInfo.codable;
     this.toolbar = context.layoutInfo.toolbar;
     this.scrollbarClassName = 'note-fullscreen-body';
+    this._fullscreen = false;
     this._orgHeight = '';
     this._orgMaxHeight = '';
     this._abort = null;
@@ -27,40 +28,50 @@ export default class Fullscreen {
   }
 
   resizeTo(size) {
-    const h = typeof size.h === 'number' ? size.h + 'px' : size.h;
-    this.editable.style.height = h;
-    if (this.codable) {
-      this.codable.style.height = h;
-    }
+    const h = typeof size.h === 'number' ? `${size.h}px` : size.h;
+    // Prefer Vue-driven styles via event; keep imperative fallback for tests / non-Vue hosts.
+    if (this.editable) this.editable.style.height = h || '';
+    if (this.codable) this.codable.style.height = h || '';
+    this.context.triggerEvent('fullscreen.resize', h || null);
   }
 
   toggle() {
-    this.editor.classList.toggle('fullscreen');
-    const isFullscreen = this.isFullscreen();
+    this._fullscreen = !this._fullscreen;
+    const isFullscreen = this._fullscreen;
+
     document.documentElement.classList.toggle(this.scrollbarClassName, isFullscreen);
     document.body.classList.toggle(this.scrollbarClassName, isFullscreen);
 
     if (isFullscreen) {
-      this._orgHeight = this.editable.style.height;
+      this._orgHeight =
+        this.editable.style.height || window.getComputedStyle(this.editable).height;
       this._orgMaxHeight = this.editable.style.maxHeight;
       this.editable.style.maxHeight = '';
       this._abort = new AbortController();
       window.addEventListener('resize', this.onResize, { signal: this._abort.signal });
+      this.context.triggerEvent('fullscreen.toggle', true);
       this.onResize();
     } else {
       if (this._abort) {
         this._abort.abort();
         this._abort = null;
       }
-      this.resizeTo({ h: this._orgHeight });
-      this.editable.style.maxHeight = this._orgMaxHeight;
+      this.context.triggerEvent('fullscreen.toggle', false);
+      this.context.triggerEvent('fullscreen.resize', null);
+      if (this.editable) {
+        this.editable.style.height = this._orgHeight || '';
+        this.editable.style.maxHeight = this._orgMaxHeight || '';
+      }
+      if (this.codable) {
+        this.codable.style.height = this._orgHeight || '';
+      }
     }
 
     this.context.invoke('toolbar.updateFullscreen', isFullscreen);
   }
 
   isFullscreen() {
-    return this.editor.classList.contains('fullscreen');
+    return this._fullscreen;
   }
 
   destroy() {
@@ -68,6 +79,7 @@ export default class Fullscreen {
       this._abort.abort();
       this._abort = null;
     }
+    this._fullscreen = false;
     document.documentElement.classList.remove(this.scrollbarClassName);
     document.body.classList.remove(this.scrollbarClassName);
   }

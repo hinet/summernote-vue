@@ -239,10 +239,12 @@ export default class Editor {
     });
 
     this.insertTable = this.wrapCommand((dim) => {
-      const dimension = dim.split('x');
+      const dimension = String(dim || '1x1').split('x');
+      const cols = parseInt(dimension[0], 10) || 1;
+      const rows = parseInt(dimension[1], 10) || 1;
 
       const rng = this.getLastRange().deleteContents();
-      rng.insertNode(this.table.createTable(dimension[0], dimension[1], this.options));
+      rng.insertNode(this.table.createTable(cols, rows, this.options));
     });
 
     this.removeMedia = this.wrapCommand(() => {

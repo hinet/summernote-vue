@@ -28,7 +28,7 @@ watch(open, (v) => {
     isNewWindow?: boolean;
   } | undefined;
   text.value = linkInfo?.text || '';
-  url.value = linkInfo?.url || '';
+  url.value = linkInfo?.url || 'http://';
   isNewWindow.value = linkInfo?.isNewWindow ?? optionsRef.value.linkTargetBlank;
   ctx.triggerEvent('dialogShown');
 });
@@ -47,22 +47,28 @@ function insert() {
 
 <template>
   <Modal v-model="open" :title="lang.link.insert">
-    <div class="form-group note-form-group">
-      <label>{{ lang.link.textToDisplay }}</label>
-      <input v-model="text" class="note-link-text form-control note-form-control" type="text" />
+    <div class="note-form-group">
+      <label class="note-form-label">{{ lang.link.textToDisplay }}</label>
+      <input v-model="text" class="note-link-text note-input" type="text" />
     </div>
-    <div class="form-group note-form-group">
-      <label>{{ lang.link.url }}</label>
-      <input v-model="url" class="note-link-url form-control note-form-control" type="text" />
+    <div class="note-form-group">
+      <label class="note-form-label">{{ lang.link.url }}</label>
+      <input v-model="url" class="note-link-url note-input" type="text" />
     </div>
-    <div class="checkbox">
+    <div v-if="!optionsRef.disableLinkTarget" class="checkbox">
       <label>
-        <input v-model="isNewWindow" type="checkbox" /> {{ lang.link.openInNewWindow }}
+        <input v-model="isNewWindow" type="checkbox" />
+        {{ lang.link.openInNewWindow }}
       </label>
     </div>
     <template #footer="{ close }">
-      <button type="button" class="btn btn-default note-btn" @click="close()">{{ lang.shortcut.close }}</button>
-      <button type="button" class="btn btn-primary note-btn note-btn-primary" :disabled="!url" @click="insert">
+      <button type="button" class="note-btn" @click="close()">{{ lang.shortcut.close }}</button>
+      <button
+        type="button"
+        class="note-btn note-btn-primary note-link-btn"
+        :disabled="!url"
+        @click="insert"
+      >
         {{ lang.link.insert }}
       </button>
     </template>

@@ -1,4 +1,4 @@
-// Core variables and mixins
+// Core variables and mixins — mirrors original summernote-lite.scss
 @import './summernote/font.scss';
 @import './summernote/elements.scss';
 @import './scss/variables.scss';
@@ -16,14 +16,13 @@
 
 @import './summernote/common.scss';
 
+// Vue host wrapper (not in original)
 .note-editor-host {
   position: relative;
 }
 
 .note-editor {
   .note-editing-area {
-    position: relative;
-
     .note-editable {
       table {
         width: 100%;
@@ -56,181 +55,34 @@
       }
     }
   }
-
-  &.fullscreen {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1050;
-    width: 100% !important;
-    height: 100% !important;
-    background: #fff;
-
-    .note-editable {
-      height: calc(100% - 80px) !important;
-    }
-  }
-
-  &.codeview {
-    .note-editable {
-      display: none;
-    }
-
-    .note-codable {
-      display: block;
-      width: 100%;
-      min-height: 200px;
-      border: 0;
-      box-shadow: none;
-      font-family: Menlo, Monaco, monospace;
-      font-size: 14px;
-      resize: none;
-    }
-  }
 }
 
-.note-dropzone {
-  position: absolute;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.35);
-  color: #fff;
-  pointer-events: none;
-}
-
-.note-color-palette {
-  .note-color-row {
-    display: flex;
-  }
-
-  .note-color-btn {
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    margin: 1px;
-    border: 1px solid #eee;
-    cursor: pointer;
-  }
-}
-
-.note-dimension-picker {
-  .note-dimension-picker-row {
-    display: flex;
-  }
-
-  .note-dimension-picker-unhighlighted,
-  .note-dimension-picker-highlighted {
-    width: 17px;
-    height: 17px;
-    margin: 1px;
-    border: 1px solid #eee;
-    background: #fff;
-  }
-
-  .note-dimension-picker-highlighted {
-    border-color: #000;
-    background: #dcebf6;
-  }
-
-  .note-dimension-display {
-    text-align: center;
-    margin-top: 5px;
-  }
-}
-
+/* Dialog
+ ------------------------------------------*/
 .note-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-
-  .note-modal-backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.4);
-  }
-
-  .note-modal-content {
-    position: relative;
-    z-index: 1;
-    width: min(560px, calc(100% - 32px));
-    margin: 60px auto;
-    background: #fff;
-    border-radius: 4px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  }
-
-  .note-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    border-bottom: 1px solid #eee;
-  }
-
-  .note-modal-title {
-    margin: 0;
-    font-size: 18px;
-  }
-
   .note-modal-body {
-    padding: 18px 20px;
-  }
+    label {
+      margin-bottom: 2px;
+      padding: 2px 5px;
+      display: inline-block;
+    }
 
-  .note-modal-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    border-top: 1px solid #eee;
-    text-align: right;
-
-    .note-btn {
-      margin-left: 0;
+    .help-list-item:hover {
+      background-color: #e0e0e0;
     }
   }
 
-  .close {
-    border: 0;
-    background: transparent;
-    font-size: 24px;
-    line-height: 1;
-    cursor: pointer;
+  // [workaround] firefox fileinput
+  @-moz-document url-prefix() {
+    .note-image-input {
+      height: auto;
+    }
   }
 }
 
-.note-control-selection {
-  position: absolute;
-  display: none;
-  border: 1px solid #000;
-
-  .note-control-selection-bg {
-    width: 100%;
-    height: 100%;
-    background-color: #000;
-    opacity: 0.3;
+.help-list-item {
+  label {
+    margin-bottom: 5px;
+    display: inline-block;
   }
-
-  .note-control-handle {
-    position: absolute;
-    right: -5px;
-    bottom: -5px;
-  }
-
-  .note-control-sizing {
-    width: 10px;
-    height: 10px;
-    background: #fff;
-    border: 1px solid #000;
-    cursor: se-resize;
-  }
-}
-
-.help-list-item label {
-  margin-bottom: 5px;
-  display: inline-block;
 }

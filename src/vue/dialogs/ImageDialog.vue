@@ -43,24 +43,29 @@ function onFiles(e: Event) {
 
 <template>
   <Modal v-model="open" :title="lang.image.insert">
-    <div class="form-group note-form-group note-group-select-from-files">
-      <label>{{ lang.image.selectFromFiles }}</label>
+    <div class="note-form-group note-group-select-from-files">
+      <label class="note-form-label">{{ lang.image.selectFromFiles }}</label>
       <input
         ref="fileInput"
-        class="note-image-input form-control note-form-control"
+        class="note-image-input note-input"
         type="file"
         :accept="optionsRef.acceptImageFileTypes"
         multiple
         @change="onFiles"
       />
     </div>
-    <div class="form-group note-form-group">
-      <label>{{ lang.image.url }}</label>
-      <input v-model="url" class="note-image-url form-control note-form-control" type="text" />
+    <div class="note-form-group">
+      <label class="note-form-label">{{ lang.image.url }}</label>
+      <input v-model="url" class="note-image-url note-input" type="text" />
     </div>
     <template #footer="{ close }">
-      <button type="button" class="btn btn-default note-btn" @click="close()">{{ lang.shortcut.close }}</button>
-      <button type="button" class="btn btn-primary note-btn note-btn-primary" :disabled="!url" @click="insertUrl">
+      <button type="button" class="note-btn" @click="close()">{{ lang.shortcut.close }}</button>
+      <button
+        type="button"
+        class="note-btn note-btn-primary note-image-btn"
+        :disabled="!url"
+        @click="insertUrl"
+      >
         {{ lang.image.insert }}
       </button>
     </template>

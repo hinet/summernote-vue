@@ -4,6 +4,7 @@ import { resolve } from 'path';
 
 export default defineConfig({
   root: 'demo',
+  publicDir: 'public',
   plugins: [vue()],
   resolve: {
     alias: {
@@ -20,5 +21,8 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    fs: {
+      allow: [resolve(__dirname)],
+    },
   },
 });

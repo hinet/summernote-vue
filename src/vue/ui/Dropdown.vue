@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 
+const props = defineProps<{
+  menuClass?: string;
+}>();
+
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
 
@@ -27,7 +31,7 @@ defineExpose({ close, open, toggle });
 <template>
   <div ref="root" class="note-btn-group" :class="{ open }">
     <slot name="trigger" :toggle="toggle" :open="open" />
-    <div v-show="open" class="note-dropdown-menu" role="list">
+    <div v-show="open" class="note-dropdown-menu" :class="props.menuClass" role="list">
       <slot :close="close" :open="open" />
     </div>
   </div>

@@ -9,7 +9,7 @@
   display: none;
 
   &.open {
-    display:block;
+    display: block;
   }
 }
 
@@ -22,10 +22,13 @@
   background-clip: border-box;
   outline: 0;
   border-radius: 5px;
-  @include box-shadow(0 3px 9px rgba(0,0,0,.5));
+  @include box-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
 }
 
 .note-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 10px 20px;
   border: 1px solid #ededef;
 }
@@ -33,6 +36,15 @@
 .note-modal-body {
   position: relative;
   padding: 20px 30px;
+
+  // Original Summernote modal label treatment
+  > .note-form-group > label,
+  > .form-group > label,
+  .note-form-label {
+    margin-bottom: 2px;
+    padding: 2px 5px;
+    display: inline-block;
+  }
 
   // shortcut text style
   kbd {
@@ -43,6 +55,27 @@
     font-weight: 700;
     @include box-sizing();
   }
+
+  .help-list-item {
+    padding: 2px 0;
+
+    &:hover {
+      background-color: #e0e0e0;
+    }
+
+    label {
+      display: inline-block;
+      width: 180px;
+      margin: 0 10px 5px 0;
+      padding: 2px 5px;
+      vertical-align: top;
+    }
+
+    span {
+      display: inline-block;
+      vertical-align: top;
+    }
+  }
 }
 
 .note-modal-footer {
@@ -51,27 +84,38 @@
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
-  padding: 10px 15px;
+  min-height: 40px;
+  padding: 10px;
   text-align: right;
+  overflow: hidden;
 }
 
 .note-modal-footer a {
   color: #337ab7;
-  text-decoration: none
+  text-decoration: none;
 }
 
 .note-modal-footer a:hover,
 .note-modal-footer a:focus {
   color: #23527c;
-  text-decoration: underline
+  text-decoration: underline;
 }
 
 .note-modal-footer .note-btn {
   float: none;
+  border-radius: 4px;
+
+  &:hover,
+  &:focus,
+  &.focus,
+  &:active,
+  &.active {
+    border-radius: 4px;
+  }
 }
 
 .note-modal-title {
-  font-size: 20px;
+  font-size: 16px;
   color: #42515f;
   margin: 0;
   line-height: 1.4;
@@ -93,10 +137,8 @@
   }
 }
 
-
 // Scale up the modal
 @media (min-width: 768px) {
-  // Automatically set modal's width for larger viewports
   .note-modal-content {
     width: 600px;
     margin: 30px auto;
@@ -110,7 +152,6 @@
 }
 
 .note-modal {
-
   .note-help-block {
     display: block;
     margin-top: 5px;
@@ -118,76 +159,15 @@
     color: #737373;
   }
 
-  .note-nav {
-    display: -ms-flexbox;
-    display: flex;
-    -ms-flex-wrap: wrap;
-        flex-wrap: wrap;
-    padding-left: 0;
-    margin-bottom: 0;
-    list-style: none;
+  // [workaround] firefox fileinput
+  @-moz-document url-prefix() {
+    .note-image-input {
+      height: auto;
+    }
   }
+}
 
-  .note-nav-link {
-    display: block;
-    padding: 0.5rem 1rem;
-    color: #007bff;
-    text-decoration: none;
-    background-color: transparent;
-    -webkit-text-decoration-skip: objects;
-  }
-
-  .note-nav-link:focus,
-  .note-nav-link:hover {
-    color: #0056b3;
-    text-decoration: none;
-  }
-
-  .note-nav-link.disabled {
-    color: #868e96;
-  }
-
-  .note-nav-tabs {
-    border-bottom: 1px solid #ddd;
-  }
-
-  .note-nav-tabs .note-nav-item {
-    margin-bottom: -1px;
-  }
-
-  .note-nav-tabs .note-nav-link {
-    border: 1px solid transparent;
-    border-top-left-radius: 0.25rem;
-    border-top-right-radius: 0.25rem;
-  }
-
-  .note-nav-tabs .note-nav-link:focus,
-  .note-nav-tabs .note-nav-link:hover {
-    border-color: #e9ecef #e9ecef #ddd;
-  }
-
-  .note-nav-tabs .note-nav-link.disabled {
-    color: #868e96;
-    background-color: transparent;
-    border-color: transparent;
-  }
-
-  .note-nav-tabs .note-nav-item.show .note-nav-link {
-    color: #495057;
-    background-color: #fff;
-    border-color: #ddd #ddd #fff;
-  }
-
-  .note-tab-content {
-    margin: 15px auto;
-  }
-
-  .note-tab-content > .note-tab-pane:target ~ .note-tab-pane:last-child,
-  .note-tab-content > .note-tab-pane {
-    display: none;
-  }
-  .note-tab-content > :last-child,
-  .note-tab-content > .note-tab-pane:target {
-    display: block;
-  }
+.help-list-item label {
+  margin-bottom: 5px;
+  display: inline-block;
 }

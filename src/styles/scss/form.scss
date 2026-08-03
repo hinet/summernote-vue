@@ -1,6 +1,5 @@
-.note-form-group,
-.note-modal .form-group {
-  padding-bottom: 16px;
+.note-form-group {
+  padding-bottom: 20px;
   margin: 0;
 
   &:last-child {
@@ -8,106 +7,86 @@
   }
 }
 
-.note-form-label,
-.note-modal .note-form-group > label,
-.note-modal .form-group > label {
+.note-form-label {
   display: block;
   width: 100%;
-  font-size: 13px;
+  font-size: 14px;
   color: #42515f;
-  margin: 0 0 6px;
-  padding: 0;
-  font-weight: 600;
-  line-height: 1.4;
+  margin-bottom: 10px;
+  font-weight: 500;
 }
 
 .note-input,
-.note-form-control,
-.note-modal .form-control {
+.note-form-control {
   width: 100%;
   display: block;
-  border: 1px solid #d8dce3;
-  border-radius: 2px;
+  border: 1px solid #ededef;
+  border-radius: 4px;
   background: #fff;
   color: #333;
   outline: 0;
-  padding: 7px 10px;
+  padding: 6px 10px;
   font-size: 14px;
   line-height: 1.4;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   @include box-sizing();
-
-  &:hover {
-    border-color: #c5cad3;
-  }
 
   &:focus {
     border-color: #66afe9;
-    box-shadow: 0 0 0 2px rgba(102, 175, 233, 0.2);
   }
 
   &:disabled {
-    background: #f7f8fa;
+    background: #f5f5f5;
     color: #999;
     cursor: not-allowed;
   }
 }
 
-.note-modal input[type='file'].note-form-control,
-.note-modal input[type='file'].form-control {
-  padding: 6px 10px;
-  line-height: 1.5;
-  color: #555;
-  background: #fafbfc;
-  cursor: pointer;
-}
-
 .note-input::-webkit-input-placeholder,
-.note-form-control::-webkit-input-placeholder,
-.note-modal .form-control::-webkit-input-placeholder {
-  color: #b0b6bf;
+.note-form-control::-webkit-input-placeholder {
+  color: $gray-lighter;
 }
 
 .note-input::-moz-placeholder,
-.note-form-control::-moz-placeholder,
-.note-modal .form-control::-moz-placeholder {
-  color: #b0b6bf;
+.note-form-control::-moz-placeholder {
+  color: $gray-lighter;
   opacity: 1;
 }
 
 .note-input:-ms-input-placeholder,
-.note-form-control:-ms-input-placeholder,
-.note-modal .form-control:-ms-input-placeholder {
-  color: #b0b6bf;
+.note-form-control:-ms-input-placeholder {
+  color: $gray-lighter;
 }
 
-.note-modal .checkbox {
-  margin: 4px 0 0;
-  padding: 0;
+.note-modal {
+  .checkbox {
+    margin-top: 10px;
 
-  label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    font-size: 13px;
+    label {
+      display: inline-block;
+      margin-bottom: 0;
+      padding: 2px 5px;
+      font-weight: 400;
+      font-size: 14px;
+      color: #42515f;
+      cursor: pointer;
+    }
+
+    input[type='checkbox'] {
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+  }
+
+  .text-muted {
+    color: #777;
     font-weight: 400;
-    color: #42515f;
-    cursor: pointer;
-    line-height: 1.4;
   }
 
-  input[type='checkbox'] {
-    width: 14px;
-    height: 14px;
-    margin: 0;
-    accent-color: #fa6362;
-    cursor: pointer;
+  input[type='file'].note-input,
+  input[type='file'].note-form-control {
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    border-radius: 0;
   }
-}
-
-.note-modal .text-muted {
-  color: #8a929e;
-  font-weight: 400;
 }

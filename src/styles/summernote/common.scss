@@ -93,6 +93,7 @@ $img-margin-right: 10px;
       padding: 10px;
       overflow: auto;
       word-wrap: break-word;
+      background-color: #fff;
 
       &[contenteditable="false"] {
         background-color: $background-color;
@@ -346,12 +347,21 @@ $img-margin-right: 10px;
       padding-left: 5px;
     }
     .note-dropdown-menu {
+      .note-holder {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+      }
+
       .note-palette {
-        display: inline-block;
+        display: block;
+        flex: 0 0 160px;
         margin: 0;
         width: 160px;
-        &:first-child {
-          margin: 0 5px;
+
+        & + .note-palette {
+          margin-left: 5px;
         }
 
         .note-palette-title {
@@ -376,6 +386,8 @@ $img-margin-right: 10px;
         }
 
         .note-color-row {
+          display: flex;
+          flex-wrap: nowrap;
           height: 20px;
         }
 
@@ -396,7 +408,22 @@ $img-margin-right: 10px;
     .note-dropdown-menu {
       min-width: 228px;
       padding: 5px;
-      & > div + div {
+    }
+
+    &.open > .note-dropdown-menu {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+
+    .note-dropdown-menu > .note-btn-group {
+      display: inline-flex;
+      margin-right: 0;
+      margin-left: 0;
+      vertical-align: middle;
+
+      & + .note-btn-group {
         margin-left: 5px;
       }
     }
@@ -404,7 +431,7 @@ $img-margin-right: 10px;
 
   // dropdown-menu for toolbar and popover
   .note-dropdown-menu {
-    min-width: 160px;
+    min-width: 80px;
 
     // dropdown-menu right position
     // http://forrst.com/posts/Bootstrap_right_positioned_dropdown-2KB
@@ -439,19 +466,26 @@ $img-margin-right: 10px;
   // color palette for toolbar and popover
   .note-color-palette {
     line-height: 1;
-    div {
-      .note-color-btn {
-        width: 20px;
-        height: 20px;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        border-radius: 0;
-      }
-      .note-color-btn:hover {
-        transform: scale(1.2);
-        transition: all 0.2s;
-      }
+
+    .note-color-row {
+      display: flex;
+      flex-wrap: nowrap;
+    }
+
+    .note-color-btn {
+      display: block;
+      flex: 0 0 20px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .note-color-btn:hover {
+      transform: scale(1.2);
+      transition: all 0.2s;
     }
   }
 }

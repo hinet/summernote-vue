@@ -58,7 +58,7 @@
 }
 
 .note-btn-primary {
-  background: #fa6362;
+  background: #1890ff;
   color: #fff;
 
   &:hover,
@@ -67,7 +67,7 @@
     color: #fff;
     text-decoration: none;
     border: 1px solid $btn-default-border;
-    background-color: #fa6362;
+    background-color: #1890ff;
     @include rounded(1px);
   }
 

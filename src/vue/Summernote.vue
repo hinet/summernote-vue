@@ -122,6 +122,9 @@ const ui = reactive<EditorUiState>({
   },
 });
 
+/** Height applied while fullscreen — must be Vue-driven so it is not overwritten by options.height. */
+const fullscreenHeight = ref<string | null>(null);
+
 const contextApi = new Proxy({} as EditorContext, {
   get(_t, prop) {
     if (!context) return undefined;
@@ -147,6 +150,11 @@ const editorStyle = computed(() => {
 
 const editableStyle = computed(() => {
   const style: Record<string, string> = {};
+  if (ui.fullscreen && fullscreenHeight.value) {
+    style.height = fullscreenHeight.value;
+    style.maxHeight = 'none';
+    return style;
+  }
   if (mergedOptions.value.height) {
     style.height =
       typeof mergedOptions.value.height === 'number'
@@ -204,8 +212,19 @@ function emitBridge(event: string, ...args: unknown[]) {
   if (event.includes('codeview')) {
     ui.codeview = !!context?.invoke('codeview.isActivated');
   }
+
+  if (event === 'fullscreen.toggle') {
+    ui.fullscreen = !!args[0];
+    if (!ui.fullscreen) fullscreenHeight.value = null;
+    return;
+  }
+  if (event === 'fullscreen.resize') {
+    fullscreenHeight.value = typeof args[0] === 'string' ? args[0] : null;
+    return;
+  }
   if (event.includes('fullscreen')) {
     ui.fullscreen = !!context?.invoke('fullscreen.isFullscreen');
+    if (!ui.fullscreen) fullscreenHeight.value = null;
   }
 }
 
@@ -258,22 +277,6 @@ function onDrop(e: DragEvent) {
   dropzoneVisible.value = false;
   const files = Array.from(e.dataTransfer?.files || []);
   if (files.length) context?.invoke('editor.insertImagesOrCallback', files);
-}
-
-function onStatusbarMouseDown(e: MouseEvent) {
-  if (!editableEl.value) return;
-  e.preventDefault();
-  const startY = e.clientY;
-  const startH = editableEl.value.clientHeight;
-  const onMove = (ev: MouseEvent) => {
-    editableEl.value!.style.height = `${Math.max(50, startH + (ev.clientY - startY))}px`;
-  };
-  const onUp = () => {
-    document.removeEventListener('mousemove', onMove);
-    document.removeEventListener('mouseup', onUp);
-  };
-  document.addEventListener('mousemove', onMove);
-  document.addEventListener('mouseup', onUp);
 }
 
 function onCodeableInput(e: Event) {
@@ -363,7 +366,11 @@ defineExpose({
       class="note-editor"
       :class="[
         optionsRef.airMode ? 'note-airframe' : 'note-frame',
-        { fullscreen: ui.fullscreen, codeview: ui.codeview },
+        {
+          fullscreen: ui.fullscreen,
+          codeview: ui.codeview,
+          dragover: dropzoneVisible,
+        },
       ]"
       :style="editorStyle"
       @dragenter.prevent="dropzoneVisible = true"
@@ -371,7 +378,13 @@ defineExpose({
       @dragleave="dropzoneVisible = false"
       @drop="onDrop"
     >
-      <div v-if="!optionsRef.airMode && optionsRef.toolbarPosition === 'top'" ref="toolbarEl">
+      <div
+        v-if="!optionsRef.airMode && optionsRef.toolbarPosition === 'top'"
+        ref="toolbarEl"
+        class="note-toolbar"
+        role="toolbar"
+        @mousedown.prevent
+      >
         <Toolbar v-if="ready" />
       </div>
 
@@ -388,6 +401,7 @@ defineExpose({
           class="note-codable"
           aria-multiline="true"
           :value="modelValue"
+          :style="editableStyle"
           @input="onCodeableInput"
         />
         <div
@@ -404,25 +418,37 @@ defineExpose({
         <EditorPopovers v-if="ready" />
       </div>
 
-      <div v-if="!optionsRef.airMode && optionsRef.toolbarPosition === 'bottom'">
+      <div
+        v-if="!optionsRef.airMode && optionsRef.toolbarPosition === 'bottom'"
+        ref="toolbarEl"
+        class="note-toolbar"
+        role="toolbar"
+        @mousedown.prevent
+      >
         <Toolbar v-if="ready" />
       </div>
 
+      <output
+        v-if="!optionsRef.airMode"
+        class="note-status-output"
+        role="status"
+        aria-live="polite"
+      />
       <div
         v-if="!optionsRef.airMode"
         ref="statusbarEl"
         class="note-statusbar"
         role="status"
+        :class="{ locked: optionsRef.disableResizeEditor }"
       >
-        <output class="note-status-output" role="status" aria-live="polite" />
-        <div class="note-resizebar" aria-label="resize" @mousedown="onStatusbarMouseDown">
+        <div class="note-resizebar" aria-label="Resize">
           <div class="note-icon-bar" />
           <div class="note-icon-bar" />
           <div class="note-icon-bar" />
         </div>
       </div>
 
-      <div v-show="dropzoneVisible" class="note-dropzone">
+      <div class="note-dropzone">
         <div class="note-dropzone-message">
           {{ optionsRef.langInfo.image.dragImageHere }}
         </div>

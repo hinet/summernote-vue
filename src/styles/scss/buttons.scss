@@ -47,18 +47,22 @@
     @include box-shadow(none);
   }
 
-  & > span.note-icon-caret:first-child {
+  & > .note-icon-caret:first-child,
+  & > span.note-icon-caret:first-child,
+  & > i.note-icon-caret:first-child {
     margin-left: -1px;
   }
 
-  & > span.note-icon-caret:nth-child(2) {
+  & > .note-icon-caret:nth-child(2),
+  & > span.note-icon-caret:nth-child(2),
+  & > i.note-icon-caret:nth-child(2) {
     padding-left: 3px;
     margin-right: -5px;
   }
 }
 
 .note-btn-primary {
-  background: #fa6362;
+  background: #1890ff;
   color: #fff;
 
   &:hover,
@@ -67,7 +71,7 @@
     color: #fff;
     text-decoration: none;
     border: 1px solid $btn-default-border;
-    background-color: #fa6362;
+    background-color: #1890ff;
     @include rounded(1px);
   }
 

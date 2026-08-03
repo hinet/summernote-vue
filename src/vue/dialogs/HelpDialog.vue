@@ -26,16 +26,18 @@ const shortcuts = computed(() => {
 
 <template>
   <Modal v-model="open" :title="lang.options.help">
-    <table class="note-modal-table">
-      <tbody>
-        <tr v-for="item in shortcuts" :key="item.key">
-          <td><kbd>{{ item.key }}</kbd></td>
-          <td>{{ item.label }}</td>
-        </tr>
-      </tbody>
-    </table>
-    <template #footer="{ close }">
-      <button type="button" class="btn btn-default note-btn" @click="close()">{{ lang.shortcut.close }}</button>
+    <div v-for="item in shortcuts" :key="item.key" class="help-list-item">
+      <label><kbd>{{ item.key }}</kbd></label>
+      <span>{{ item.label }}</span>
+    </div>
+    <template #footer>
+      <p class="text-center" style="width: 100%; margin: 0; text-align: center">
+        <a href="https://summernote.org/" target="_blank" rel="noopener noreferrer">Summernote</a>
+        ·
+        <a href="https://github.com/summernote/summernote" target="_blank" rel="noopener noreferrer">Project</a>
+        ·
+        <a href="https://github.com/summernote/summernote/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </p>
     </template>
   </Modal>
 </template>

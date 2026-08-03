@@ -31,7 +31,8 @@
   }
 
   &.open {
-    > .note-dropdown {
+    > .note-dropdown,
+    > .note-dropdown-menu {
       display: block;
     }
   }

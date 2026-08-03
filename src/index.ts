@@ -9,6 +9,7 @@ import range from './core/range';
 import lists from './core/lists';
 import type { App } from 'vue';
 
+import './styles/summernote/ensureFont';
 import './styles/summernote-lite.scss';
 
 export {

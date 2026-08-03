@@ -18,6 +18,7 @@ export default class Statusbar {
 
   initialize() {
     if (!this.shouldInitialize()) {
+      this.destroy();
       return;
     }
 

@@ -105,6 +105,7 @@ export interface SummernoteOptions {
   width: number | string | null;
   height: number | string | null;
   linkTargetBlank: boolean;
+  disableLinkTarget?: boolean;
   focus: boolean;
   tabDisable: boolean;
   tabSize: number;

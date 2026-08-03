@@ -69,11 +69,11 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-show="visible" class="note-control-selection" :style="style">
-    <div class="note-control-selection-bg" />
-    <div class="note-control-handle">
-      <div class="note-control-sizing" @mousedown="onSizing" />
+  <div class="note-handle">
+    <div v-show="visible" class="note-control-selection" :style="style">
+      <div class="note-control-selection-bg" />
+      <div class="note-control-handle note-control-se note-control-sizing" @mousedown="onSizing" />
+      <div class="note-control-selection-info" />
     </div>
-    <div class="note-control-selection-info" />
   </div>
 </template>
