@@ -1,0 +1,66 @@
+{
+  "name": "summernote-vue3",
+  "description": "Summernote WYSIWYG editor for Vue 3 + TypeScript",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/summernote-vue3.umd.cjs",
+  "module": "./dist/summernote-vue3.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/summernote-vue3.js",
+      "require": "./dist/summernote-vue3.umd.cjs"
+    },
+    "./style.css": "./dist/summernote-vue3.css",
+    "./summernote-vue3.css": "./dist/summernote-vue3.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.demo.ts",
+    "build": "vite build",
+    "build:lib": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview --config vite.config.demo.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src demo --ext .ts,.vue"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.7.0",
+    "jsdom": "^25.0.1",
+    "sass": "^1.83.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vite-plugin-dts": "^4.3.0",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.1.10"
+  },
+  "keywords": [
+    "editor",
+    "WYSIWYG",
+    "vue",
+    "vue3",
+    "summernote",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  }
+}
